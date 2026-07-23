@@ -1,5 +1,3 @@
-import path from 'node:path';
-
 import semver from 'semver';
 import { parse as parseYaml } from 'yaml';
 
@@ -52,6 +50,10 @@ function sortedUnique(values: Iterable<string>): string[] {
 
 function packageId(name: string, version: string | null): string {
   return `pkg:${name}@${version ?? 'unknown'}`;
+}
+
+function baseName(fileName: string): string {
+  return fileName.split(/[\\/]/).filter(Boolean).at(-1) ?? fileName;
 }
 
 function rootId(name: string, version: string | null): string {
@@ -296,7 +298,7 @@ function parsePackageLock(fileName: string, content: string): EcosystemSnapshot 
   return ecosystemSnapshotSchema.parse({
     schemaVersion: '1.0',
     source: 'package-lock',
-    sourceFile: path.basename(fileName),
+    sourceFile: baseName(fileName),
     rootId: rootPackageId,
     packages: [rootNode, ...candidates.sort((left, right) => left.id.localeCompare(right.id))],
   });
@@ -418,7 +420,7 @@ function parsePnpmLock(fileName: string, content: string): EcosystemSnapshot {
   return ecosystemSnapshotSchema.parse({
     schemaVersion: '1.0',
     source: 'pnpm-lock',
-    sourceFile: path.basename(fileName),
+    sourceFile: baseName(fileName),
     rootId: rootPackageId,
     packages: [...candidates.sort((left, right) => left.id.localeCompare(right.id)), rootNode],
   });
@@ -486,7 +488,7 @@ function parseRequirements(fileName: string, content: string): EcosystemSnapshot
     });
   }
 
-  const projectName = path.basename(fileName).replace(/\.(txt|in)$/i, '') || 'requirements';
+  const projectName = baseName(fileName).replace(/\.(txt|in)$/i, '') || 'requirements';
   const rootPackageId = rootId(projectName, null);
   const dependencyNodes = [...packages.values()].sort((left, right) =>
     left.id.localeCompare(right.id),
@@ -503,14 +505,14 @@ function parseRequirements(fileName: string, content: string): EcosystemSnapshot
   return ecosystemSnapshotSchema.parse({
     schemaVersion: '1.0',
     source: 'requirements',
-    sourceFile: path.basename(fileName),
+    sourceFile: baseName(fileName),
     rootId: rootPackageId,
     packages: [rootNode, ...dependencyNodes],
   });
 }
 
 export function detectLockfileSource(fileName: string): LockfileSource {
-  const basename = path.basename(fileName).toLowerCase();
+  const basename = baseName(fileName).toLowerCase();
   if (basename === 'package-lock.json') {
     return 'package-lock';
   }

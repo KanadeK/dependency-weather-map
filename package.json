@@ -16,14 +16,17 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "cli": "tsx src/cli/index.ts",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --check .",
     "format:write": "prettier --write .",
+    "smoke:runtime": "node scripts/runtime-smoke.mjs",
     "typecheck": "tsc --noEmit --pretty false",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
     "d3": "7.9.0",
     "graphology": "0.26.0",
     "react": "19.2.8",
