@@ -1,0 +1,9 @@
+dist/
+dist-cli/
+dist-release/
+demo-output/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+docs/assets/

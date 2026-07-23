@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a reproducible defect in analysis, export, CLI, or interface behavior.
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for providing a safe, minimal reproduction without secrets or personal data.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected surface
+      options:
+        - Domain analysis
+        - Lockfile adapter
+        - Web interface
+        - CLI
+        - Export or packaging
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Include exact commands and a synthetic or redacted input.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and environment
+    validations:
+      required: true
