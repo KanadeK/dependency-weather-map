@@ -1,0 +1,5 @@
+export { analyzeSnapshot } from './analyze';
+export { buildDependencyGraph, calculateGraphMetrics, shortestDependencyPath } from './graph';
+export type * from './model';
+export { detectLockfileSource, LockfileParseError, parseLockfile } from './parse';
+export { scorePackage, weatherForRisk } from './scoring';

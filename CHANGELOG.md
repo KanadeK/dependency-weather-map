@@ -8,3 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 - Establish the repository, deterministic quality gates, and public project policies.
+- Parse npm, pnpm, and Python requirement inputs into one validated dependency graph.
+- Score activity, staleness, breaking changes, release pressure, criticality, and uncertainty with
+  an injected clock and visible formulas.
+- Propagate critical dependency changes through upstream paths with deterministic graph tests.
