@@ -15,9 +15,12 @@
   },
   "scripts": {
     "benchmark": "tsx scripts/benchmark.ts",
+    "benchmark:web": "node scripts/benchmark-web.mjs",
     "dev": "vite",
+    "demo:capture": "node scripts/capture-demo.mjs",
     "build": "tsc --noEmit && vite build",
     "cli": "tsx src/cli/index.ts",
+    "docs:check": "node scripts/check-docs.mjs",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --check \"**/*\" --ignore-unknown",
     "format:write": "prettier --write \"**/*\" --ignore-unknown",
