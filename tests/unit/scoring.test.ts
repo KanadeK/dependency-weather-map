@@ -54,6 +54,16 @@ describe('package scoring', () => {
     expect(score.factors.find((factor) => factor.key === 'breakingChange')?.explanation).toContain(
       'three major lines',
     );
+
+    const singleMajor = scorePackage({
+      currentVersion: '1.2.0',
+      metadata: metadata({ latestVersion: '2.0.0' }),
+      criticality: 65,
+      now,
+    });
+    expect(
+      singleMajor.factors.find((factor) => factor.key === 'breakingChange')?.explanation,
+    ).toContain('one major line behind');
   });
 
   it('represents missing metadata as uncertainty rather than fabricated health', () => {

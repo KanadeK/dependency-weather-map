@@ -28,12 +28,12 @@ export function buildDependencyGraph(snapshot: EcosystemSnapshot): DirectedGraph
 function inboundAncestors(graph: DirectedGraph, nodeId: string): Set<string> {
   const visited = new Set<string>();
   const queue = [nodeId];
+  let cursor = 0;
 
-  while (queue.length > 0) {
-    const current = queue.shift();
-    if (!current) {
-      continue;
-    }
+  while (cursor < queue.length) {
+    const current = queue[cursor];
+    cursor += 1;
+    if (!current) continue;
 
     const neighbors: string[] = [];
     graph.forEachInNeighbor(current, (neighbor) => {
@@ -54,12 +54,12 @@ function inboundAncestors(graph: DirectedGraph, nodeId: string): Set<string> {
 function depthsFromRoot(graph: DirectedGraph, rootId: string): Map<string, number> {
   const depths = new Map<string, number>([[rootId, 0]]);
   const queue = [rootId];
+  let cursor = 0;
 
-  while (queue.length > 0) {
-    const current = queue.shift();
-    if (!current) {
-      continue;
-    }
+  while (cursor < queue.length) {
+    const current = queue[cursor];
+    cursor += 1;
+    if (!current) continue;
 
     const currentDepth = depths.get(current) ?? 0;
     const neighbors: string[] = [];
@@ -111,25 +111,34 @@ export function shortestDependencyPath(
     return null;
   }
 
-  const queue: string[][] = [[snapshot.rootId]];
+  const queue = [snapshot.rootId];
   const visited = new Set<string>([snapshot.rootId]);
+  const parent = new Map<string, string>();
+  let cursor = 0;
 
-  while (queue.length > 0) {
-    const path = queue.shift();
-    const current = path?.at(-1);
-    if (!path || !current) {
-      continue;
-    }
+  while (cursor < queue.length) {
+    const current = queue[cursor];
+    cursor += 1;
+    if (!current) continue;
 
     if (current === targetId) {
-      return path;
+      const path = [current];
+      let child = current;
+      while (parent.has(child)) {
+        const predecessor = parent.get(child);
+        if (!predecessor) break;
+        path.push(predecessor);
+        child = predecessor;
+      }
+      return path.reverse();
     }
 
     const dependencies = [...(byId.get(current)?.dependencies ?? [])].sort();
     for (const dependencyId of dependencies) {
       if (!visited.has(dependencyId)) {
         visited.add(dependencyId);
-        queue.push([...path, dependencyId]);
+        parent.set(dependencyId, current);
+        queue.push(dependencyId);
       }
     }
   }

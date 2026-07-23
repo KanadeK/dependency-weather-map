@@ -55,6 +55,7 @@ function rootScore(): PackageScore {
 
 function propagateExposure(snapshot: EcosystemSnapshot, nodes: AnalyzedPackage[]): void {
   const exposure = new Map(nodes.map((node) => [node.id, node.score.ownRisk]));
+  const nodeById = new Map(nodes.map((node) => [node.id, node]));
 
   for (let iteration = 0; iteration < snapshot.packages.length; iteration += 1) {
     const next = new Map(exposure);
@@ -64,7 +65,7 @@ function propagateExposure(snapshot: EcosystemSnapshot, nodes: AnalyzedPackage[]
       const childExposure = packageNode.dependencies.map(
         (dependencyId) => (exposure.get(dependencyId) ?? 0) * PROPAGATION_DECAY,
       );
-      const ownRisk = nodes.find((node) => node.id === packageNode.id)?.score.ownRisk ?? 0;
+      const ownRisk = nodeById.get(packageNode.id)?.score.ownRisk ?? 0;
       next.set(packageNode.id, Math.max(ownRisk, ...childExposure, 0));
     }
     for (const [id, value] of next) {
@@ -90,6 +91,7 @@ function propagateExposure(snapshot: EcosystemSnapshot, nodes: AnalyzedPackage[]
 
 function criticalPaths(snapshot: EcosystemSnapshot, nodes: AnalyzedPackage[]): CriticalPath[] {
   const names = new Map(snapshot.packages.map((item) => [item.id, item.name]));
+  const nodeById = new Map(nodes.map((node) => [node.id, node]));
 
   return nodes
     .filter((node) => node.id !== snapshot.rootId)
@@ -109,8 +111,8 @@ function criticalPaths(snapshot: EcosystemSnapshot, nodes: AnalyzedPackage[]): C
       };
     })
     .sort((left, right) => {
-      const leftNode = nodes.find((node) => node.id === left.targetId);
-      const rightNode = nodes.find((node) => node.id === right.targetId);
+      const leftNode = nodeById.get(left.targetId);
+      const rightNode = nodeById.get(right.targetId);
       const leftImpact = left.ownRisk * (0.5 + (leftNode?.criticality ?? 0) / 100);
       const rightImpact = right.ownRisk * (0.5 + (rightNode?.criticality ?? 0) / 100);
       return rightImpact - leftImpact || left.targetId.localeCompare(right.targetId);

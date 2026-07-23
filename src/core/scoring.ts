@@ -137,9 +137,10 @@ function breakingRisk(
   }
 
   if (parts.majorGap > 0) {
+    const majorLineLabel = parts.majorGap === 1 ? 'major line' : 'major lines';
     return {
       risk: clamp(70 + parts.majorGap * 10),
-      explanation: `The installed package is ${numberWord(parts.majorGap)} major lines behind the observed latest version.`,
+      explanation: `The installed package is ${numberWord(parts.majorGap)} ${majorLineLabel} behind the observed latest version.`,
     };
   }
 

@@ -375,6 +375,7 @@ export function App() {
             <div
               className={`status-message status-${status.type}`}
               role={status.type === 'error' ? 'alert' : 'status'}
+              aria-label="Workspace status"
             >
               {status.type === 'error' ? (
                 <Warning size={18} aria-hidden="true" />

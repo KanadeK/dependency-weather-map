@@ -203,4 +203,12 @@ packages:
       /Supported inputs are package-lock\.json, pnpm-lock\.yaml, pnpm-lock\.yml, and requirements/,
     );
   });
+
+  it('normalizes Windows and POSIX source paths without a Node path dependency', () => {
+    const windowsSnapshot = parseLockfile(String.raw`C:\workspace\package-lock.json`, packageLock);
+    const posixSnapshot = parseLockfile('/workspace/requirements.txt', 'weather-core==1.0.0');
+
+    expect(windowsSnapshot.sourceFile).toBe('package-lock.json');
+    expect(posixSnapshot.sourceFile).toBe('requirements.txt');
+  });
 });
