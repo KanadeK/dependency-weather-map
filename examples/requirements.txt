@@ -1,0 +1,4 @@
+# Synthetic Python requirements format sample
+dwm-science==1.3.0
+dwm-forecast-client>=2.0
+dwm-pressure-table[fast]~=0.9

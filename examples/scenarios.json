@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "scenarios": [
+    {
+      "id": "healthy",
+      "label": "Healthy harbor",
+      "description": "Current versions, recent activity, and distributed maintenance capacity.",
+      "lockfile": "healthy/package-lock.json",
+      "metadata": "healthy/metadata.json"
+    },
+    {
+      "id": "single-point",
+      "label": "Single-point front",
+      "description": "Two direct dependencies converge on a small shared maintenance surface.",
+      "lockfile": "single-point/package-lock.json",
+      "metadata": "single-point/metadata.json"
+    },
+    {
+      "id": "version-storm",
+      "label": "Version storm",
+      "description": "Central dependencies combine major-version drift with a release burst.",
+      "lockfile": "version-storm/pnpm-lock.yaml",
+      "metadata": "version-storm/metadata.json"
+    }
+  ]
+}

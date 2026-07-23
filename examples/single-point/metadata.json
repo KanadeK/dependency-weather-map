@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "license": "MIT",
+  "observedAt": "2026-07-20T00:00:00.000Z",
+  "packages": {
+    "pkg:dwm-gateway@2.1.0": {
+      "latestVersion": "2.2.0",
+      "lastReleaseAt": "2026-04-14T00:00:00.000Z",
+      "lastActivityAt": "2026-06-12T00:00:00.000Z",
+      "releasesLast90Days": 1,
+      "releasesLast365Days": 5,
+      "maintainerCount": 3,
+      "repositoryUrl": null,
+      "archived": false
+    },
+    "pkg:dwm-mailer@1.2.0": {
+      "latestVersion": "1.2.0",
+      "lastReleaseAt": "2026-03-18T00:00:00.000Z",
+      "lastActivityAt": "2026-05-04T00:00:00.000Z",
+      "releasesLast90Days": 0,
+      "releasesLast365Days": 3,
+      "maintainerCount": 2,
+      "repositoryUrl": null,
+      "archived": false
+    },
+    "pkg:dwm-parser@0.6.0": {
+      "latestVersion": "0.6.0",
+      "lastReleaseAt": "2025-03-10T00:00:00.000Z",
+      "lastActivityAt": "2025-05-05T00:00:00.000Z",
+      "releasesLast90Days": 0,
+      "releasesLast365Days": 0,
+      "maintainerCount": 1,
+      "repositoryUrl": null,
+      "archived": false
+    },
+    "pkg:dwm-reports@1.8.0": {
+      "latestVersion": "1.9.0",
+      "lastReleaseAt": "2026-05-02T00:00:00.000Z",
+      "lastActivityAt": "2026-06-01T00:00:00.000Z",
+      "releasesLast90Days": 1,
+      "releasesLast365Days": 4,
+      "maintainerCount": 2,
+      "repositoryUrl": null,
+      "archived": false
+    },
+    "pkg:dwm-schema@0.8.0": {
+      "latestVersion": "0.9.0",
+      "lastReleaseAt": "2025-06-21T00:00:00.000Z",
+      "lastActivityAt": "2025-08-01T00:00:00.000Z",
+      "releasesLast90Days": 0,
+      "releasesLast365Days": 0,
+      "maintainerCount": 1,
+      "repositoryUrl": null,
+      "archived": false
+    }
+  }
+}

@@ -177,6 +177,14 @@ export function analyzeSnapshot(
     nonRoot.length === 0
       ? 100
       : nonRoot.reduce((sum, node) => sum + node.score.confidence, 0) / nonRoot.length;
+  const averageOwnRisk =
+    nonRoot.length === 0
+      ? 0
+      : nonRoot.reduce((sum, node) => sum + node.score.ownRisk, 0) / nonRoot.length;
+  const maximumOwnRisk = Math.max(...nonRoot.map((node) => node.score.ownRisk), 0);
+  const ecosystemRisk = round(
+    Math.max(root?.score.exposureRisk ?? 0, maximumOwnRisk * 0.7 + averageOwnRisk * 0.3),
+  );
 
   return {
     schemaVersion: '1.0',
@@ -195,8 +203,8 @@ export function analyzeSnapshot(
     summary: {
       packageCount: nonRoot.length,
       directDependencyCount: nonRoot.filter((node) => node.direct).length,
-      overallRisk: root?.score.exposureRisk ?? 0,
-      weather: root?.score.weather ?? 'clear',
+      overallRisk: ecosystemRisk,
+      weather: weatherForRisk(ecosystemRisk),
       averageConfidence: round(averageConfidence),
       weatherCounts: weatherCounts(nodes, snapshot.rootId),
     },
@@ -206,6 +214,8 @@ export function analyzeSnapshot(
         'own risk = 0.20 × maintenance + 0.22 × staleness + 0.20 × breaking change + 0.13 × release pressure + 0.15 × criticality + 0.10 × uncertainty',
       exposureRisk:
         'exposure risk = max(own risk, strongest dependency exposure × 0.72 per graph edge)',
+      ecosystemRisk:
+        'ecosystem risk = max(root path exposure, 0.70 × highest package risk + 0.30 × average package risk)',
       uncertainty: 'uncertainty = metadata source floor + 80 × missing scoring fields / 7',
     },
   };

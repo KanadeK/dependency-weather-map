@@ -105,6 +105,7 @@ describe('ecosystem analysis', () => {
 
     expect(analysis.generatedAt).toBe(now.toISOString());
     expect(analysis.formulas.ownRisk).toContain('maintenance');
+    expect(analysis.formulas.ecosystemRisk).toContain('highest package risk');
     expect(
       analysis.nodes.find((node) => node.id === 'pkg:shared-core@1.0.0')?.score.missingData,
     ).toContain('latestVersion');

@@ -1,0 +1,47 @@
+lockfileVersion: '9.0'
+
+importers:
+  .:
+    name: storm-control
+    version: 1.0.0
+    dependencies:
+      dwm-adapter:
+        specifier: 2.2.0
+        version: 2.2.0
+      dwm-runtime:
+        specifier: 1.4.0
+        version: 1.4.0
+      dwm-widget:
+        specifier: 0.7.0
+        version: 0.7.0
+
+packages:
+  dwm-adapter@2.2.0: {}
+  dwm-codec@1.1.0: {}
+  dwm-kernel@1.2.0: {}
+  dwm-protocol@1.0.0: {}
+  dwm-runtime@1.4.0: {}
+  dwm-tokens@2.0.0: {}
+  dwm-widget@0.7.0: {}
+
+snapshots:
+  dwm-adapter@2.2.0:
+    dependencies:
+      dwm-kernel: 1.2.0
+      dwm-protocol: 1.0.0
+  dwm-codec@1.1.0: {}
+  dwm-kernel@1.2.0:
+    dependencies:
+      dwm-codec: 1.1.0
+  dwm-protocol@1.0.0:
+    dependencies:
+      dwm-codec: 1.1.0
+  dwm-runtime@1.4.0:
+    dependencies:
+      dwm-kernel: 1.2.0
+      dwm-protocol: 1.0.0
+  dwm-tokens@2.0.0: {}
+  dwm-widget@0.7.0:
+    dependencies:
+      dwm-protocol: 1.0.0
+      dwm-tokens: 2.0.0

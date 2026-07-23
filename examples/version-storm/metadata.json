@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "license": "MIT",
+  "observedAt": "2026-07-20T00:00:00.000Z",
+  "packages": {
+    "pkg:dwm-adapter@2.2.0": {
+      "latestVersion": "5.0.0",
+      "lastReleaseAt": "2026-07-19T00:00:00.000Z",
+      "lastActivityAt": "2026-07-20T00:00:00.000Z",
+      "releasesLast90Days": 16,
+      "releasesLast365Days": 21,
+      "maintainerCount": 3,
+      "repositoryUrl": null,
+      "archived": false
+    },
+    "pkg:dwm-codec@1.1.0": {
+      "latestVersion": "2.1.0",
+      "lastReleaseAt": "2026-07-16T00:00:00.000Z",
+      "lastActivityAt": "2026-07-19T00:00:00.000Z",
+      "releasesLast90Days": 14,
+      "releasesLast365Days": 19,
+      "maintainerCount": 3,
+      "repositoryUrl": null,
+      "archived": false
+    },
+    "pkg:dwm-kernel@1.2.0": {
+      "latestVersion": "2.3.0",
+      "lastReleaseAt": "2026-07-17T00:00:00.000Z",
+      "lastActivityAt": "2026-07-20T00:00:00.000Z",
+      "releasesLast90Days": 18,
+      "releasesLast365Days": 25,
+      "maintainerCount": 4,
+      "repositoryUrl": null,
+      "archived": false
+    },
+    "pkg:dwm-protocol@1.0.0": {
+      "latestVersion": "4.0.0",
+      "lastReleaseAt": "2026-07-20T00:00:00.000Z",
+      "lastActivityAt": "2026-07-20T00:00:00.000Z",
+      "releasesLast90Days": 22,
+      "releasesLast365Days": 27,
+      "maintainerCount": 2,
+      "repositoryUrl": null,
+      "archived": false
+    },
+    "pkg:dwm-runtime@1.4.0": {
+      "latestVersion": "3.0.0",
+      "lastReleaseAt": "2026-07-18T00:00:00.000Z",
+      "lastActivityAt": "2026-07-20T00:00:00.000Z",
+      "releasesLast90Days": 20,
+      "releasesLast365Days": 24,
+      "maintainerCount": 4,
+      "repositoryUrl": null,
+      "archived": false
+    },
+    "pkg:dwm-tokens@2.0.0": {
+      "latestVersion": "2.4.0",
+      "lastReleaseAt": "2026-07-11T00:00:00.000Z",
+      "lastActivityAt": "2026-07-18T00:00:00.000Z",
+      "releasesLast90Days": 11,
+      "releasesLast365Days": 18,
+      "maintainerCount": 5,
+      "repositoryUrl": null,
+      "archived": false
+    },
+    "pkg:dwm-widget@0.7.0": {
+      "latestVersion": "0.12.0",
+      "lastReleaseAt": "2026-07-15T00:00:00.000Z",
+      "lastActivityAt": "2026-07-19T00:00:00.000Z",
+      "releasesLast90Days": 17,
+      "releasesLast365Days": 23,
+      "maintainerCount": 3,
+      "repositoryUrl": null,
+      "archived": false
+    }
+  }
+}

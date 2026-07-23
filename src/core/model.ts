@@ -148,6 +148,7 @@ export interface EcosystemAnalysis {
     activity: string;
     ownRisk: string;
     exposureRisk: string;
+    ecosystemRisk: string;
     uncertainty: string;
   };
 }
