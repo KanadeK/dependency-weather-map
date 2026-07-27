@@ -30,7 +30,8 @@ if (!exportSource.includes('version: APP_VERSION')) {
   throw new Error('CycloneDX tool metadata is not sourced from APP_VERSION.');
 }
 const changelog = await readFile(path.join(projectRoot, 'CHANGELOG.md'), 'utf8');
-if (!changelog.includes(`## [${manifest.version}] - 2026-07-23`)) {
+const escapedVersion = manifest.version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+if (!new RegExp(`## \\[${escapedVersion}\\] - \\d{4}-\\d{2}-\\d{2}`).test(changelog)) {
   throw new Error(`CHANGELOG.md has no dated ${manifest.version} release.`);
 }
 

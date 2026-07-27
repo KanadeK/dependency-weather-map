@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-07-27
+
 - Establish the repository, deterministic quality gates, and public project policies.
 - Parse npm, pnpm, and Python requirement inputs into one validated dependency graph.
 - Score activity, staleness, breaking changes, release pressure, criticality, and uncertainty with
@@ -24,6 +26,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Document the architecture, privacy model, reproducible examples, benchmark, release process, and
   complete English and Chinese usage guides.
 - Generate desktop and mobile screenshots from the current Version storm runtime.
+- Add CI, security audit, Pages deployment, reproducible release assets, SHA-256 checksums, and
+  clean-install verification for the Web bundle and Node CLI.
+- Update the lint and coverage toolchain to remove high-severity dependency audit findings.
 
 ### Fixed
 

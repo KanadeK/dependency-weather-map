@@ -8,7 +8,13 @@ const execFileAsync = promisify(execFile);
 
 export const npmCommand = 'dependency-weather-map:npm';
 
-function resolveCommand(command, arguments_) {
+function resolveCommand(command, arguments_, cwd) {
+  if (command === 'git' && cwd) {
+    return {
+      command,
+      arguments_: ['-c', `safe.directory=${path.resolve(cwd)}`, ...arguments_],
+    };
+  }
   if (command !== npmCommand) return { command, arguments_ };
   const bundledCli =
     process.env.npm_execpath ??
@@ -27,7 +33,7 @@ function resolveCommand(command, arguments_) {
 
 export function run(command, arguments_, options = {}) {
   return new Promise((resolve, reject) => {
-    const resolved = resolveCommand(command, arguments_);
+    const resolved = resolveCommand(command, arguments_, options.cwd);
     const child = spawn(resolved.command, resolved.arguments_, {
       cwd: options.cwd,
       env: options.env,
@@ -52,7 +58,7 @@ export function run(command, arguments_, options = {}) {
 }
 
 export async function capture(command, arguments_, options = {}) {
-  const resolved = resolveCommand(command, arguments_);
+  const resolved = resolveCommand(command, arguments_, options.cwd);
   const result = await execFileAsync(resolved.command, resolved.arguments_, {
     cwd: options.cwd,
     encoding: 'utf8',
