@@ -7,7 +7,7 @@ interface E2eFixtures {
 
 export const test = base.extend<E2eFixtures>({
   viteServer: [
-    async ({ browserName }, use) => {
+    async ({ browserName }, useFixture) => {
       if (browserName !== 'chromium') {
         throw new Error(`Unsupported E2E browser: ${browserName}`);
       }
@@ -21,7 +21,7 @@ export const test = base.extend<E2eFixtures>({
       });
       await server.listen();
       try {
-        await use(server);
+        await useFixture(server);
       } finally {
         await server.close();
       }

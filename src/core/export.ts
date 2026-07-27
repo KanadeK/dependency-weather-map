@@ -2,6 +2,7 @@ import semver from 'semver';
 
 import { sanitizeExternalUrl } from '../adapters/url';
 import type { AnalyzedPackage, EcosystemAnalysis } from './model';
+import { APP_VERSION } from './version';
 
 interface CycloneDxProperty {
   name: string;
@@ -34,7 +35,7 @@ export interface CycloneDxSbom {
       components: Array<{
         type: 'application';
         name: 'Dependency Weather Map';
-        version: '0.1.0';
+        version: string;
       }>;
       properties: CycloneDxProperty[];
     };
@@ -124,7 +125,7 @@ export function createCycloneDxSbom(analysis: EcosystemAnalysis): CycloneDxSbom 
           {
             type: 'application',
             name: 'Dependency Weather Map',
-            version: '0.1.0',
+            version: APP_VERSION,
           },
         ],
         properties: [

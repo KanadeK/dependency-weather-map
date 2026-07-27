@@ -69,7 +69,7 @@ Required coverage:
 
 ## Security and privacy
 
-- [ ] `npm audit --audit-level=high` succeeds.
+- [ ] `npm run audit:dependencies` succeeds against the npm security endpoint.
 - [ ] Secret scanning succeeds.
 - [ ] No `.env`, token, cookie, private key, or real personal data is tracked.
 - [ ] Browser E2E confirms no external request during local analysis.
@@ -83,9 +83,10 @@ Search:
 
 ```bash
 npm run scan:release
-git grep -nE "ghp_|github_pat_|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY"
-git ls-files ".env" ".env.*"
 ```
+
+The scanner checks tracked and unignored files for credential shapes, private-key headers, committed
+environment files, and unfinished markers without printing possible secret values.
 
 ## Packaging
 
